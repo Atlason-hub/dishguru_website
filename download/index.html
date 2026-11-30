@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>הורדת DishGuru</title>
+    <meta
+      name="description"
+      content="Download DishGuru for iPhone or Android. הורידו את DishGuru לאייפון או לאנדרואיד."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://dishguru.app/download/" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/favicon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: "Heebo", Arial, sans-serif;
+        color: #51210a;
+        background:
+          radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.9), transparent 28%),
+          linear-gradient(145deg, #fff9f2 0%, #ffe7cd 52%, #ffbb78 100%);
+      }
+      .card {
+        width: min(520px, 100%);
+        padding: 38px 28px 32px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(143, 63, 0, 0.16);
+        border-radius: 32px;
+        box-shadow: 0 24px 70px rgba(120, 53, 5, 0.18);
+        backdrop-filter: blur(12px);
+      }
+      .icon {
+        width: 104px;
+        height: 104px;
+        display: block;
+        margin: 0 auto 20px;
+        border-radius: 24px;
+        box-shadow: 0 12px 28px rgba(143, 63, 0, 0.2);
+      }
+      h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.65rem); line-height: 1.1; }
+      .status { margin: 14px 0 26px; color: #81502f; font-size: 1.08rem; }
+      .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .store-link {
+        min-height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 160ms ease, opacity 160ms ease;
+      }
+      .store-link:hover { transform: translateY(-2px); }
+      .store-link:focus-visible { outline: 3px solid #f77f16; outline-offset: 4px; border-radius: 10px; }
+      .store-link img { display: block; width: auto; height: 54px; max-width: 100%; }
+      .hint { margin: 24px 0 0; color: #9b755b; font-size: 0.92rem; }
+      @media (max-width: 420px) {
+        body { padding: 16px; }
+        .card { padding: 30px 18px 26px; border-radius: 26px; }
+        .store-link img { height: 49px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="icon" src="../assets/icons/dishguru-icon-rounded.png" alt="DishGuru" />
+      <h1 id="title">מורידים את DishGuru</h1>
+      <p class="status" id="status">מעבירים אותך לחנות המתאימה...</p>
+      <div class="stores" aria-label="קישורים להורדת האפליקציה">
+        <a class="store-link" href="https://apps.apple.com/app/id6763908421" id="ios-link">
+          <img src="../assets/badges/app-store-badge-he.svg" id="ios-badge" alt="הורדה ב-App Store" />
+        </a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.dishguru.app" id="android-link">
+          <img src="../assets/badges/google-play-badge-he.svg" id="android-badge" alt="להורדה מ-Google Play" />
+        </a>
+      </div>
+      <p class="hint" id="hint">אם החנות לא נפתחה אוטומטית, בחרו אותה כאן.</p>
+      <noscript><p class="hint">בחרו את חנות האפליקציות המתאימה למכשיר שלכם.</p></noscript>
+    </main>
+    <script>
+      (function () {
+        var appStoreUrl = "https://apps.apple.com/app/id6763908421";
+        var playStoreUrl = "https://play.google.com/store/apps/details?id=com.dishguru.app";
+        var userAgent = navigator.userAgent || "";
+        var isAndroid = /android/i.test(userAgent);
+        var isIOS = /iPad|iPhone|iPod/.test(userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isHebrew = (navigator.language || "").toLowerCase().startsWith("he");
+
+        if (!isHebrew) {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+          document.title = "Download DishGuru";
+          document.getElementById("title").textContent = "Download DishGuru";
+          document.getElementById("status").textContent = "Opening the right app store for you...";
+          document.getElementById("hint").textContent = "If the store does not open automatically, choose it here.";
+          document.querySelector(".stores").setAttribute("aria-label", "App download links");
+          document.getElementById("ios-badge").src = "../assets/badges/app-store-badge-en.svg";
+          document.getElementById("ios-badge").alt = "Download on the App Store";
+          document.getElementById("android-badge").src = "../assets/badges/google-play-badge-en.svg";
+          document.getElementById("android-badge").alt = "Get it on Google Play";
+        }
+
+        var target = isAndroid ? playStoreUrl : (isIOS ? appStoreUrl : null);
+        if (target) {
+          window.setTimeout(function () {
+            window.location.replace(target);
+          }, 250);
+        } else {
+          document.getElementById("status").textContent = isHebrew
+            ? "בחרו את החנות המתאימה למכשיר שלכם"
+            : "Choose the store for your device";
+        }
+      })();
+    </script>
+  </body>
+</html>
