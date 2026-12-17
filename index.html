@@ -1187,8 +1187,8 @@
               <img
                 id="google-play-badge"
                 class="cta-store-badge"
-                src="assets/badges/google-play-badge-he.png?v=3"
-                alt="זמין ב-Google Play"
+                src="assets/badges/google-play-badge-he.png?v=4"
+                alt="להורדה ב-Google Play"
               />
             </a>
             <a
@@ -1499,7 +1499,7 @@
 
       const googlePlayBadges = {
         en: "assets/badges/google-play-badge-en.png?v=3",
-        he: "assets/badges/google-play-badge-he.png?v=3"
+        he: "assets/badges/google-play-badge-he.png?v=4"
       };
 
       const joinQueryParams = new URLSearchParams(window.location.search);
@@ -1590,7 +1590,7 @@
         appStoreBadge.alt =
           language === "he" ? "להורדה ב-App Store" : "Download on the App Store";
         googlePlayBadge.alt =
-          language === "he" ? "זמין ב-Google Play" : "Get it on Google Play";
+          language === "he" ? "להורדה ב-Google Play" : "Get it on Google Play";
 
         languageButtons.forEach((item) => {
           item.classList.toggle("is-active", item.dataset.language === language);
